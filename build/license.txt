@@ -1,0 +1,10 @@
+PawnBook - Pawn Shop Management System
+Version 1.0.0
+© 2026 Ashok Accounting. All rights reserved.
+
+Designed and developed by Ashok Accounting.
+
+This software is proprietary. Unauthorized copying,
+distribution, or modification is strictly prohibited.
+
+For licensing inquiries, contact Ashok Accounting.

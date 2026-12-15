@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#064e3b"/>
+      <stop offset="100%" style="stop-color:#022c22"/>
+    </linearGradient>
+    <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fcd34d"/>
+      <stop offset="50%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0"/>
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background rounded square -->
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#bgGrad)"/>
+  <!-- Diamond shape -->
+  <g transform="translate(128, 128)">
+    <polygon points="0,-62 54,0 0,62 -54,0" fill="url(#diamondGrad)" filter="url(#glow)" stroke="#fff" stroke-width="1.5" stroke-opacity="0.3"/>
+    <!-- Inner facets -->
+    <polygon points="0,-42 36,0 0,42 -36,0" fill="none" stroke="#fff" stroke-width="1" stroke-opacity="0.2"/>
+    <polygon points="0,-22 19,0 0,22 -19,0" fill="none" stroke="#fff" stroke-width="0.5" stroke-opacity="0.15"/>
+    <!-- Center sparkle -->
+    <polygon points="0,-8 5,0 0,8 -5,0" fill="#fff" opacity="0.9"/>
+  </g>
+  <!-- Rupee symbol subtle watermark -->
+  <text x="128" y="200" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#fcd34d" fill-opacity="0.15" text-anchor="middle">₹</text>
+</svg>

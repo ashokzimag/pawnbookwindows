@@ -1,0 +1,79 @@
+{
+  "name": "pawnbook",
+  "version": "1.0.0",
+  "description": "PawnBook - Pawn Shop Management Desktop App",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --win --x64",
+    "dist": "electron-builder --win --x64 --publish=never",
+    "pack": "electron-builder --dir --win --x64",
+    "create-icons": "node src/create-icons.js"
+  },
+  "author": "Ashok Accounting",
+  "license": "MIT",
+  "build": {
+    "appId": "com.ashokaccounting.pawnbook",
+    "productName": "PawnBook",
+    "copyright": "© 2026 Ashok Accounting. All rights reserved.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "www/**/*",
+      "preload.js",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "www",
+        "to": "www",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "PawnBook-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PawnBook",
+      "uninstallDisplayName": "PawnBook",
+      "license": "build/license.txt",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "PawnBook-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PawnBook-Portable-${version}-${arch}.${ext}"
+    },
+    "asar": true,
+    "compression": "maximum"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-icon-builder": "^2.0.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.0",
+    "jszip": "^3.10.0"
+  }
+}

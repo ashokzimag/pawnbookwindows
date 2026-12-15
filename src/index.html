@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawnBook - Pawn Shop Management</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+    }
+    .container {
+      text-align: center;
+      padding: 48px;
+      max-width: 600px;
+    }
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(16, 185, 129, 0.4), 0 0 120px rgba(16, 185, 129, 0.15);
+      position: relative;
+    }
+    .logo::before {
+      content: '₹';
+      font-size: 56px;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .subtitle { font-size: 18px; color: #94a3b8; margin-bottom: 32px; }
+    .status-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+      backdrop-filter: blur(10px);
+    }
+    .status-icon { font-size: 32px; margin-bottom: 12px; }
+    .status-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #fcd34d; }
+    .status-text { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      margin: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4); }
+    .btn:active { transform: translateY(0); }
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .btn-secondary:hover { background: rgba(148, 163, 184, 0.25); }
+    .version { margin-top: 32px; font-size: 12px; color: #64748b; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 32px; }
+    .feature {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+    .feature-icon { font-size: 24px; margin-bottom: 8px; }
+    .feature-title { font-weight: 600; margin-bottom: 4px; }
+    .feature-desc { font-size: 13px; color: #94a3b8; }
+    @media (prefers-color-scheme: light) {
+      body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); color: #1e293b; }
+      .status-card { background: rgba(255,255,255,0.9); border-color: rgba(148,163,184,0.2); }
+      .status-text { color: #475569; }
+      .feature { background: rgba(255,255,255,0.8); border-color: rgba(148,163,184,0.15); }
+      .feature-desc { color: #64748b; }
+      .btn-secondary { background: rgba(148,163,184,0.1); border-color: rgba(148,163,184,0.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo"></div>
+    <h1>PawnBook</h1>
+    <p class="subtitle">Pawn Shop Management System</p>
+
+    <div class="status-card">
+      <div class="status-icon">📦</div>
+      <div class="status-title">Web App Not Loaded</div>
+      <div class="status-text">
+        This is the Electron desktop wrapper. Place your PawnBook web app files
+        (index.html, CSS, JS, images) in the <code>www/</code> folder to run the full application.
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">💾</div>
+        <div class="feature-title">Offline Backup/Restore</div>
+        <div class="feature-desc">Native file dialogs for .zip backup files</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🖨️</div>
+        <div class="feature-title">Native Printing</div>
+        <div class="feature-desc">Print receipts via system print dialog</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Secure & Offline</div>
+        <div class="feature-desc">No internet required, data stays local</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🪟</div>
+        <div class="feature-title">Windows Native</div>
+        <div class="feature-desc">NSIS installer & portable .exe</div>
+      </div>
+    </div>
+
+    <p class="version">PawnBook Desktop v1.0.0 • © 2026 Ashok Accounting</p>
+  </div>
+
+  <script>
+    // Detect if running in Electron
+    if (window.isDesktop) {
+      document.querySelector('.status-title').textContent = 'Running in Electron ✓';
+      document.querySelector('.status-text').innerHTML = 'Desktop wrapper is active. Native APIs available: <br><strong>pawnbookAPI</strong> for backup, print, and file operations.';
+      document.querySelector('.status-icon').textContent = '✅';
+    }
+  </script>
+</body>
+</html>
